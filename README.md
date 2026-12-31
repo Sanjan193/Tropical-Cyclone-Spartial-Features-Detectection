@@ -115,6 +115,7 @@ The plotted loss represents the average per-batch root mean squared error across
 ### Grad-CAM Visualisation
 
 Grad-CAM is used to visualise the image regions influencing the model's wind speed (`Vmax`) predictions.
+Learn more about Grad-CAM from [here](https://medium.com/@bmuskan007/grad-cam-a-beginners-guide-adf68e80f4bb)
 
 <table>
 <tr>
