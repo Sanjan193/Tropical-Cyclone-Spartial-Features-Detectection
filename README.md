@@ -154,17 +154,16 @@ Learn more about Grad-CAM from [here](https://medium.com/@bmuskan007/grad-cam-a-
 
 The current implementation has several limitations that need to be addressed:
 
-1. **High Validation Error:** Validation error remains high (approximately 287 on the reported loss scale), and sample predictions still deviate considerably from the ground-truth values.
 
-2. **Target Normalisation:** The target variables are not normalised, allowing large-magnitude values such as `MSLP` to dominate the loss function.
+1. **Target Normalisation:** The target variables are not normalised, allowing large-magnitude values such as `MSLP` to dominate the loss function.
 
-3. **Data Leakage:** Images are split randomly, meaning frames from the same tropical cyclone may appear in both training and testing sets. Splitting by storm ID would provide a more reliable evaluation.
+2. **Data Leakage:** Images are split randomly, meaning frames from the same tropical cyclone may appear in both training and testing sets. Splitting by storm ID would provide a more reliable evaluation.
 
-4. **Frozen Initial Layer:** During Phase 1, the newly introduced, randomly initialised first convolutional layer is also frozen. This may limit the model's ability to adapt to single-channel infrared imagery.
+3. **Frozen Initial Layer:** During Phase 1, the newly introduced, randomly initialised first convolutional layer is also frozen. This may limit the model's ability to adapt to single-channel infrared imagery.
 
-5. **Spatial Position Estimation:** Predicting longitude and latitude (`lon`, `lat`) directly from a storm-centred image crop is challenging because the crop may not contain sufficient geographic context.
+4. **Spatial Position Estimation:** Predicting longitude and latitude (`lon`, `lat`) directly from a storm-centred image crop is challenging because the crop may not contain sufficient geographic context.
 
-6. **Evaluation Metrics:** Future evaluation should report MAE, RMSE and R² separately for each predicted variable to provide a more meaningful assessment of model performance.
+5. **Evaluation Metrics:** Future evaluation should report MAE, RMSE and R² separately for each predicted variable to provide a more meaningful assessment of model performance.
 
 ---
 
