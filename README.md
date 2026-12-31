@@ -1,7 +1,5 @@
-# Tropical-Cyclone-Spartial-Features-Detectection
-
 <div align="center">
-<h1>🌀 Cyclone Parameter Estimation</h1>
+<h1>🌀 Tropical-Cyclone-Spartial-Features-Detectection </h1>
 <p><b>Deep learning on satellite imagery with PyTorch and MobileNetV3</b></p>
 <p>
 <img src="https://img.shields.io/badge/Python-3-3776AB?logo=python&logoColor=white" alt="Python">
