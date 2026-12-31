@@ -102,7 +102,7 @@ The plotted loss represents the average per-batch root mean squared error across
 <table>
 <tr>
 <td align="center" width="50%">
-<img src="assets/result_pred.svg" width="100%" alt="Predicted versus actual values">
+<img src="Images/Screenshot 2026-12-31 112325.png" width="100%" alt="Predicted versus actual values">
 <br><sub><b>Predicted vs Actual</b></sub>
 </td>
 </tr>
