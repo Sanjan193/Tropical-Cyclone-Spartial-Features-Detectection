@@ -19,7 +19,7 @@ Estimating tropical cyclone properties from a single infrared satellite image us
 
 > **Status:** Experimental. The pipeline runs end to end, but the model's predictive accuracy still needs improvement (see [Limitations and Next Steps](#️-limitations-and-next-steps)).
 
-## 🎯 What It Predicts
+##  What It Predicts
 
 | Output | Meaning |
 |---|---|
@@ -28,7 +28,7 @@ Estimating tropical cyclone properties from a single infrared satellite image us
 | `R35_4qAVG` | Average radius of 35 kt winds (nautical miles) |
 | `MSLP` | Minimum sea-level pressure (hPa) |
 
-## 🛰️ Dataset
+##  Dataset
 
 [**TCIR (Tropical Cyclone Image-to-Intensity Regression)**](Dataset_Link), 2017 subset:
 
@@ -55,7 +55,7 @@ Estimating tropical cyclone properties from a single infrared satellite image us
 </tr>
 </table>
 
-## 🧠 Model
+##  Model
 
 **Architecture:** MobileNetV3-Large (pretrained on ImageNet, with the first convolutional layer modified to accept a single-channel input).
 
@@ -78,7 +78,7 @@ The regression head incorporates batch normalisation, ReLU activation and dropou
 
 Both phases use `ReduceLROnPlateau` for learning-rate scheduling and early stopping.
 
-## 📊 Results
+## Results
 
 ### Training Curves
 
@@ -126,7 +126,7 @@ Learn more about Grad-CAM from [here](https://medium.com/@bmuskan007/grad-cam-a-
 </tr>
 </table>
 
-## 🚀 How to Run
+##  How to Run
 
 1. Download `TCIR-ALL_2017.h5.tar.gz` from the dataset page.
 2. Upload the downloaded archive to the root directory of your Google Drive.
@@ -150,7 +150,7 @@ Learn more about Grad-CAM from [here](https://medium.com/@bmuskan007/grad-cam-a-
 - `grad-cam`
 - `torchcam`
 
-## ⚠️ Limitations and Next Steps
+##  Limitations and Next Steps
 
 The current implementation has several limitations that need to be addressed:
 
