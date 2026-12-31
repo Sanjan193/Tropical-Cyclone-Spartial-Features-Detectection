@@ -49,7 +49,7 @@ Estimating tropical cyclone properties from a single infrared satellite image us
 <br><sub><b>Infrared Sample</b></sub>
 </td>
 <td align="center" width="50%">
-<img src="assets/data_other.svg" width="100%" alt="Another tropical cyclone sample">
+<img src="Images/Screenshot 2026-12-31 104646.png" width="100%" alt="Another tropical cyclone sample">
 <br><sub><b>Another Storm Sample</b></sub>
 </td>
 </tr>
