@@ -87,7 +87,7 @@ The plotted loss represents the average per-batch root mean squared error across
 <table>
 <tr>
 <td align="center" width="50%">
-<img src="assets/phase1_loss.png" width="100%" alt="Phase 1 training loss">
+<img src="Images/Screenshot 2026-12-31 111106.png" width="100%" alt="Phase 1 training loss">
 <br><sub><b>Phase 1: Frozen Backbone</b></sub>
 </td>
 <td align="center" width="50%">
