@@ -30,7 +30,7 @@ Estimating tropical cyclone properties from a single infrared satellite image us
 
 ## 🛰️ Dataset
 
-[**TCIR (Tropical Cyclone Image-to-Intensity Regression)**](DatasetLink), 2017 subset:
+[**TCIR (Tropical Cyclone Image-to-Intensity Regression)**](Dataset_Link), 2017 subset:
 
 - 4,580 satellite image frames.
 - Image dimensions: 201 × 201 pixels.
