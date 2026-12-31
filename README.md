@@ -123,7 +123,7 @@ Grad-CAM is used to visualise the image regions influencing the model's wind spe
 <br><sub><b>Grad-CAM-1</b></sub>
 </td>
 <td align="center" width="50%">
-<img src="assets/result_extra.svg" width="100%" alt="Grad-CAM-2">
+<img src="Images/Screenshot 2026-12-31 110504.png" width="100%" alt="Grad-CAM-2">
 <br><sub><b>Grad-CAM-2</b></sub>
 </td>
 </tr>
