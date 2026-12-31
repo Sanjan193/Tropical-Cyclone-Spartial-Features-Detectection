@@ -120,11 +120,11 @@ Grad-CAM is used to visualise the image regions influencing the model's wind spe
 <tr>
 <td align="center" width="50%">
 <img src="Images/Screenshot 2026-12-31 110436.png" width="100%" alt="Grad-CAM-1">
-<br><sub><b>Predicted vs Actual</b></sub>
+<br><sub><b>Grad-CAM-1</b></sub>
 </td>
 <td align="center" width="50%">
-<img src="assets/result_extra.svg" width="100%" alt="Additional prediction results">
-<br><sub><b>Additional Results</b></sub>
+<img src="assets/result_extra.svg" width="100%" alt="Grad-CAM-2">
+<br><sub><b>Grad-CAM-2</b></sub>
 </td>
 </tr>
 </table>
