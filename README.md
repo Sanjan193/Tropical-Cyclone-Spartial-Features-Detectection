@@ -119,6 +119,18 @@ Grad-CAM is used to visualise the image regions influencing the model's wind spe
 <p align="center">
 <img src="assets/gradcam.png" width="85%" alt="Infrared satellite image with Grad-CAM visualisation">
 </p>
+<table>
+<tr>
+<td align="center" width="50%">
+<img src="assets/result_pred.svg" width="100%" alt="Predicted versus actual values">
+<br><sub><b>Predicted vs Actual</b></sub>
+</td>
+<td align="center" width="50%">
+<img src="assets/result_extra.svg" width="100%" alt="Additional prediction results">
+<br><sub><b>Additional Results</b></sub>
+</td>
+</tr>
+</table>
 
 ## 🚀 How to Run
 
