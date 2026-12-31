@@ -116,13 +116,10 @@ The plotted loss represents the average per-batch root mean squared error across
 
 Grad-CAM is used to visualise the image regions influencing the model's wind speed (`Vmax`) predictions.
 
-<p align="center">
-<img src="assets/gradcam.png" width="85%" alt="Infrared satellite image with Grad-CAM visualisation">
-</p>
 <table>
 <tr>
 <td align="center" width="50%">
-<img src="assets/result_pred.svg" width="100%" alt="Predicted versus actual values">
+<img src="Images/Screenshot 2026-12-31 110436.png" width="100%" alt="Grad-CAM-1">
 <br><sub><b>Predicted vs Actual</b></sub>
 </td>
 <td align="center" width="50%">
