@@ -1,72 +1,165 @@
-<div align="center">
-<h1>🌀 Tropical-Cyclone-Spartial-Features-Detectection </h1>
-<p><b>Deep learning on satellite imagery with PyTorch and MobileNetV3</b></p>
-<p>
-<img src="https://img.shields.io/badge/Python-3-3776AB?logo=python&logoColor=white" alt="Python">
-<img src="https://img.shields.io/badge/PyTorch-EE4C2C?logo=pytorch&logoColor=white" alt="PyTorch">
-<img src="https://img.shields.io/badge/Google%20Colab-F9AB00?logo=googlecolab&logoColor=white" alt="Colab">
-<img src="https://img.shields.io/badge/status-experimental-yellow" alt="Status">
-</p>
-<p>
-<a href="#-dataset">Dataset</a> •
-<a href="#-model">Model</a> •
-<a href="#-results">Results</a> •
-<a href="#-how-to-run">How to run</a> •
-<a href="#%EF%B8%8F-limitations-and-next-steps">Limitations</a>
-</p>
+ <div align="center">
+
+# 🌀 Tropical Cyclone Spatial Features Detection
+
+**Deep Learning on Satellite Imagery with PyTorch and MobileNetV3**
+
+![Python](https://img.shields.io/badge/Python-3-3776AB?logo=python&logoColor=white)
+![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?logo=pytorch&logoColor=white)
+![Google Colab](https://img.shields.io/badge/Google%20Colab-F9AB00?logo=googlecolab&logoColor=white)
+![Status](https://img.shields.io/badge/status-experimental-yellow)
+
+[Dataset](#-dataset) • [Model](#-model) • [Results](#-results) • [How to Run](#-how-to-run) • [Limitations](#️-limitations-and-next-steps)
+
 </div>
+
 ---
-Estimating tropical cyclone properties from a single infrared satellite image, using transfer learning with MobileNetV3-Large in PyTorch.
-> **Status:** experimental. The pipeline runs end to end, but the model is not yet accurate (see [Limitations](#-limitations-and-next-steps)).
-🎯 What it predicts
-Output	Meaning
-`lon`, `lat`	Storm centre position
-`Vmax`	Maximum sustained wind speed (kt)
-`R35_4qAVG`	Average radius of 35 kt winds (nautical miles)
-`MSLP`	Minimum sea-level pressure (hPa)
-🛰️ Dataset
-TCIR (Tropical Cyclone for Image-to-intensity Regression), 2017 subset: 4,580 frames of 201×201 pixels with 4 channels. This project uses the infrared channel only.
-Split: 70% training, 15% validation, 15% test.
+
+Estimating tropical cyclone properties from a single infrared satellite image using transfer learning with MobileNetV3-Large in PyTorch.
+
+> **Status:** Experimental. The pipeline runs end to end, but the model's predictive accuracy still needs improvement (see [Limitations and Next Steps](#️-limitations-and-next-steps)).
+
+## 🎯 What It Predicts
+
+| Output | Meaning |
+|---|---|
+| `lon`, `lat` | Storm centre position |
+| `Vmax` | Maximum sustained wind speed (kt) |
+| `R35_4qAVG` | Average radius of 35 kt winds (nautical miles) |
+| `MSLP` | Minimum sea-level pressure (hPa) |
+
+## 🛰️ Dataset
+
+**TCIR (Tropical Cyclone Image-to-Intensity Regression)**, 2017 subset:
+
+- 4,580 satellite image frames.
+- Image dimensions: 201 × 201 pixels.
+- Four available channels.
+- This project uses only the infrared (IR) channel.
+
+**Dataset split:**
+- Training: 70%
+- Validation: 15%
+- Testing: 15%
+
 <table>
 <tr>
-<td align="center" width="50%"><img src="assets/data_ir.svg" width="100%" alt="Infrared sample"><br><sub><b>Infrared sample</b></sub></td>
-<td align="center" width="50%"><img src="assets/data_other.svg" width="100%" alt="Another storm sample"><br><sub><b>Another storm sample</b></sub></td>
+<td align="center" width="50%">
+<img src="assets/data_ir.svg" width="100%" alt="Infrared satellite image sample">
+<br><sub><b>Infrared Sample</b></sub>
+</td>
+<td align="center" width="50%">
+<img src="assets/data_other.svg" width="100%" alt="Another tropical cyclone sample">
+<br><sub><b>Another Storm Sample</b></sub>
+</td>
 </tr>
 </table>
-🧠 Model
-MobileNetV3-Large (ImageNet weights, first layer changed to 1 channel) → 524 → 256 → 5 outputs, with batch normalisation, ReLU and dropout. About 3.6M parameters.
-	Phase 1	Phase 2
-Backbone	Frozen	Unfrozen (fine-tuning)
-Learning rate	2e-4	2e-5
-Both phases use AdamW, MSE loss, `ReduceLROnPlateau` and early stopping.
-📊 Results
-Training curves
-The plotted loss is the average per-batch root of the MSE, across all five outputs in their original units.
+
+## 🧠 Model
+
+**Architecture:** MobileNetV3-Large (pretrained on ImageNet, with the first convolutional layer modified to accept a single-channel input).
+
+The feature extractor is followed by a regression head:
+
+`524 → 256 → 5 outputs`
+
+The regression head incorporates batch normalisation, ReLU activation and dropout.
+
+**Total parameters:** Approximately 3.6 million.
+
+### Training Strategy
+
+| Configuration | Phase 1 | Phase 2 |
+|---|---|---|
+| Backbone | Frozen | Unfrozen (fine-tuning) |
+| Learning Rate | `2e-4` | `2e-5` |
+| Optimiser | AdamW | AdamW |
+| Loss Function | MSE | MSE |
+
+Both phases use `ReduceLROnPlateau` for learning-rate scheduling and early stopping.
+
+## 📊 Results
+
+### Training Curves
+
+The plotted loss represents the average per-batch root mean squared error across all five outputs in their original units.
+
 <table>
 <tr>
-<td align="center" width="50%"><img src="assets/phase1_loss.png" width="100%" alt="Phase 1: frozen backbone"><br><sub><b>Phase 1: frozen backbone</b></sub></td>
-<td align="center" width="50%"><img src="assets/phase2_loss.png" width="100%" alt="Phase 2: fine-tuning"><br><sub><b>Phase 2: fine-tuning</b></sub></td>
+<td align="center" width="50%">
+<img src="assets/phase1_loss.png" width="100%" alt="Phase 1 training loss">
+<br><sub><b>Phase 1: Frozen Backbone</b></sub>
+</td>
+<td align="center" width="50%">
+<img src="assets/phase2_loss.png" width="100%" alt="Phase 2 training loss">
+<br><sub><b>Phase 2: Fine-Tuning</b></sub>
+</td>
 </tr>
 </table>
-Predictions
+
+### Predictions
+
 <table>
 <tr>
-<td align="center" width="50%"><img src="assets/result_pred.svg" width="100%" alt="Predicted vs actual"><br><sub><b>Predicted vs actual</b></sub></td>
-<td align="center" width="50%"><img src="assets/result_extra.svg" width="100%" alt="Extra result"><br><sub><b>Extra result</b></sub></td>
+<td align="center" width="50%">
+<img src="assets/result_pred.svg" width="100%" alt="Predicted versus actual values">
+<br><sub><b>Predicted vs Actual</b></sub>
+</td>
+<td align="center" width="50%">
+<img src="assets/result_extra.svg" width="100%" alt="Additional prediction results">
+<br><sub><b>Additional Results</b></sub>
+</td>
 </tr>
 </table>
-Grad-CAM
-Regions that influence the wind speed (`Vmax`) output.
-<p align="center"><img src="assets/gradcam.png" width="85%" alt="Infrared image and Grad-CAM"></p>
-🚀 How to run
-Download `TCIR-ALL_2017.h5.tar.gz` from the dataset page and put it in the top level of your Google Drive.
-Open `cyclone.ipynb` in Google Colab and select a GPU runtime.
-Run the cells in order.
-Main libraries: `torch`, `torchvision`, `numpy`, `pandas`, `h5py`, `tables`, `scikit-learn`, `matplotlib`, `seaborn`, `torchsummary`, `transformers`, `grad-cam`, `torchcam`.
-⚠️ Limitations and next steps
-Validation error remains high (about 287 on the loss above), and sample predictions are far from the true values.
-Targets are not normalised, so large values such as `MSLP` dominate the loss.
-Frames are split randomly, so images of the same storm can appear in both training and test sets. Splitting by storm ID would be fairer.
-Phase 1 also freezes the new, randomly initialised first layer.
-Position (`lon`, `lat`) is hard to infer from a storm-centred crop.
-Evaluation should report MAE, RMSE and R² for each output separately.
+
+### Grad-CAM Visualisation
+
+Grad-CAM is used to visualise the image regions influencing the model's wind speed (`Vmax`) predictions.
+
+<p align="center">
+<img src="assets/gradcam.png" width="85%" alt="Infrared satellite image with Grad-CAM visualisation">
+</p>
+
+## 🚀 How to Run
+
+1. Download `TCIR-ALL_2017.h5.tar.gz` from the dataset page.
+2. Upload the downloaded archive to the root directory of your Google Drive.
+3. Open `cyclone.ipynb` in Google Colab.
+4. Select a GPU runtime.
+5. Execute the notebook cells sequentially.
+
+### Main Libraries
+
+- `torch`
+- `torchvision`
+- `numpy`
+- `pandas`
+- `h5py`
+- `tables`
+- `scikit-learn`
+- `matplotlib`
+- `seaborn`
+- `torchsummary`
+- `transformers`
+- `grad-cam`
+- `torchcam`
+
+## ⚠️ Limitations and Next Steps
+
+The current implementation has several limitations that need to be addressed:
+
+1. **High Validation Error:** Validation error remains high (approximately 287 on the reported loss scale), and sample predictions still deviate considerably from the ground-truth values.
+
+2. **Target Normalisation:** The target variables are not normalised, allowing large-magnitude values such as `MSLP` to dominate the loss function.
+
+3. **Data Leakage:** Images are split randomly, meaning frames from the same tropical cyclone may appear in both training and testing sets. Splitting by storm ID would provide a more reliable evaluation.
+
+4. **Frozen Initial Layer:** During Phase 1, the newly introduced, randomly initialised first convolutional layer is also frozen. This may limit the model's ability to adapt to single-channel infrared imagery.
+
+5. **Spatial Position Estimation:** Predicting longitude and latitude (`lon`, `lat`) directly from a storm-centred image crop is challenging because the crop may not contain sufficient geographic context.
+
+6. **Evaluation Metrics:** Future evaluation should report MAE, RMSE and R² separately for each predicted variable to provide a more meaningful assessment of model performance.
+
+---
+
+**Future Work:** Improve target normalisation, introduce storm-wise data splitting, fine-tune the initial convolutional layer, and explore more robust regression architectures to improve prediction accuracy.
