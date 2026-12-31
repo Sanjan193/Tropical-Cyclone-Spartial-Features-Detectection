@@ -15,3 +15,5 @@ loss_fn1 = nn.MSELoss()
 
 # Unfreezing the model
 final_model.CNN_freezing()
+
+epoch = 150
