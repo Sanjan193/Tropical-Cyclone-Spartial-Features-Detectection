@@ -2,7 +2,7 @@
 
 # 🌀 Tropical Cyclone Spatial Features Detection
 
-**Deep Learning on Satellite Imagery with PyTorch and MobileNetV3**
+**Using Satellite IR Imagery with PyTorch and MobileNetV3**
 
 ![Python](https://img.shields.io/badge/Python-3-3776AB?logo=python&logoColor=white)
 ![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?logo=pytorch&logoColor=white)
